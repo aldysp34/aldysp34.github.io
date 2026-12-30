@@ -1,4 +1,4 @@
-import { heroImage } from '../data/products'
+import photo from '../assets/aldi.JPG'
 import { profile } from '../data/profile'
 import { ButtonLink } from './ButtonLink'
 import { ProfileLink } from './ProfileLink'
@@ -30,16 +30,14 @@ export function Hero() {
           </div>
         </div>
 
-        <figure>
-          <img
-            {...heroImage}
-            fetchPriority="high"
-            className="h-auto w-full rounded-2xl border border-line"
-          />
-          <figcaption className="mt-3 text-sm text-muted">
-            Qlola Cash Management, a banking platform I work on. Image: BRI
-          </figcaption>
-        </figure>
+        <img
+          src={photo}
+          alt={`Portrait of ${profile.name}`}
+          width={800}
+          height={800}
+          fetchPriority="high"
+          className="mx-auto aspect-square w-full max-w-md rounded-2xl border border-line object-cover"
+        />
       </div>
     </section>
   )
