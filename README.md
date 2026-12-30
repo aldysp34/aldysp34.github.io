@@ -45,16 +45,21 @@ Add an entry to a group in `src/data/projects.ts`:
 },
 ```
 
+### Interactive parts
+
+- **Skills and project filters**: a skill becomes clickable when its name matches a technology on a project card, such as `Redis`.
+- **Pictures**: listed in `src/data/images.ts`, and used by products, projects and jobs through their `images` field. Clicking one enlarges it. For sharp results, use files at least 1,200 pixels wide (700 for phone screenshots).
+
 ### Change the look
 
 - Colors and font: the `@theme` block at the top of `src/index.css`
 - Icon: `public/favicon.svg`
 - Link-preview image: `public/og-image.png` (1200 × 630)
-- Product text and images: `src/data/products.ts` and `src/assets/`
+- Pictures: `src/data/images.ts` and `src/assets/`
 
 ### About the product images
 
-The Qlola and BRImo images were captured from BRI's public pages, https://bri.co.id/qlola and https://bri.co.id/brimo, and belong to BRI. The Setoko image is its public login page, https://web.setoko.co. Check with the owners that you may use them before you publish. To use others, replace the files in `src/assets/` and update the sizes in `src/data/products.ts`.
+The Qlola and Qita images come from BRI's App Store pages and belong to BRI. The Setoko image is its public login page, https://web.setoko.co. The exam and school pictures are screenshots of your own projects, taken with demo data. Check with the owners that you may use them before you publish. To use others, replace the files in `src/assets/` and update the sizes in `src/data/images.ts`.
 
 ## Deploy to GitHub Pages
 
@@ -75,6 +80,12 @@ The Qlola and BRImo images were captured from BRI's public pages, https://bri.co
 4. Follow the run in the **Actions** tab. The site's address appears there when it finishes.
 
 Every later push to `main` deploys again. If the first run failed because of step 2, change the setting and choose **Re-run all jobs**.
+
+### How prerendering works
+
+`npm run build` builds the site, renders the whole page to HTML once, and saves it in `dist/index.html`. GitHub Pages serves that file as it is, so search engines and browsers without JavaScript get the full content. When JavaScript loads, React attaches to the same HTML and adds the interactive parts. The build stops with an error if a section is missing from the HTML.
+
+Components must therefore not read `window`, `document` or the current date while rendering. Use them inside effects or event handlers.
 
 ### How the base path works
 
@@ -99,7 +110,9 @@ BASE_PATH=/my-repo npm run preview
 │   ├── data/                      All site content
 │   ├── App.tsx                    Order of the sections
 │   ├── index.css                  Theme and global styles
-│   └── main.tsx                   Entry point
+│   ├── entry-server.tsx           Renders the page at build time
+│   └── main.tsx                   Entry point in the browser
+├── scripts/prerender.mjs          Writes the page content into dist/index.html
 ├── index.html
 ├── site-metadata.ts               Writes SEO and Open Graph tags at build time
 ├── tsconfig.json

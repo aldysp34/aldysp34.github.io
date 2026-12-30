@@ -1,5 +1,6 @@
 import { profile } from '../data/profile'
 import { ButtonLink } from './ButtonLink'
+import { CopyButton } from './CopyButton'
 import { ProfileLink } from './ProfileLink'
 import { Section } from './Section'
 
@@ -22,20 +23,23 @@ export function Contact() {
         Hiring for a backend role, or have a system to talk through? Get in touch.
       </p>
       {mailto && (
-        <p className="mt-8">
+        <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href={mailto}>Send an email</ButtonLink>
-        </p>
+          <CopyButton text={email} label="Copy email address" />
+        </div>
       )}
-      <dl className="mt-10 grid gap-6 sm:grid-cols-3">
-        {channels.map(({ label, url, text }) => (
-          <div key={label} className="min-w-0">
-            <dt className="mb-1 text-sm text-muted">{label}</dt>
-            <dd>
-              <ProfileLink label={label} url={url} text={text} />
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <address className="not-italic">
+        <dl className="mt-10 grid gap-6 sm:grid-cols-3">
+          {channels.map(({ label, url, text }) => (
+            <div key={label} className="min-w-0">
+              <dt className="mb-1 text-sm text-muted">{label}</dt>
+              <dd>
+                <ProfileLink label={label} url={url} text={text} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </address>
     </Section>
   )
 }

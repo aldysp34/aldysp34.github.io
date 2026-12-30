@@ -10,6 +10,6 @@ export function TagList({ label, children }: { label: string; children: ReactNod
 
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <li className="rounded-md border border-line bg-surface px-2.5 py-1 text-sm">{children}</li>
+    <li className="rounded-md border border-line px-2.5 py-1 text-sm">{children}</li>
   )
 }

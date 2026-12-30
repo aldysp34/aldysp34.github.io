@@ -1,3 +1,5 @@
+import { examImages, schoolImages, type Picture } from './images'
+
 export type ProjectStatus = 'Planned' | 'In progress' | 'Completed'
 
 export interface Project {
@@ -7,6 +9,7 @@ export interface Project {
   description: string
   technologies: string[]
   status?: ProjectStatus
+  images?: Picture[]
   /** Optional link, such as a public repository or the product's website. */
   link?: { label: string; url: string }
 }
@@ -50,6 +53,7 @@ export const projectGroups: ProjectGroup[] = [
     projects: [
       {
         name: 'Exam System with Object Detection Proctoring',
+        images: examImages,
         context: 'Bachelor’s thesis, 2023',
         status: 'Completed',
         description:
@@ -61,20 +65,21 @@ export const projectGroups: ProjectGroup[] = [
         },
       },
       {
+        name: 'School Admissions Website',
+        images: schoolImages,
+        context: '2024',
+        description:
+          'A school website with online student registration. Staff can verify applications, record fee payments, export student data and publish news.',
+        technologies: ['PHP', 'Laravel', 'Livewire', 'Tailwind CSS'],
+        link: { label: 'View on GitHub', url: 'https://github.com/aldysp34/pasundan-ppdb' },
+      },
+      {
         name: 'Educode',
         context: 'University project, 2023',
         status: 'Completed',
         description:
           'Interactive web-based learning media with classes, lessons and quizzes. It has a React front end and a Go API, deployed on DigitalOcean.',
         technologies: ['Go', 'Echo', 'React', 'MySQL', 'DigitalOcean'],
-      },
-      {
-        name: 'School Admissions Website',
-        context: '2024',
-        description:
-          'A school website with online student registration. Staff can verify applications, record fee payments, export student data and publish news.',
-        technologies: ['PHP', 'Laravel', 'Livewire', 'Tailwind CSS'],
-        link: { label: 'View on GitHub', url: 'https://github.com/aldysp34/pasundan-ppdb' },
       },
       {
         name: 'Inventory Management API',
@@ -124,7 +129,7 @@ export const projectGroups: ProjectGroup[] = [
         status: 'Completed',
         description:
           'Two web-based tools built with a team: one draws network topology automatically, and the other automates static route and VLAN configuration.',
-        technologies: ['PHP', 'CodeIgniter', 'MySQL', 'REST API'],
+        technologies: ['PHP', 'CodeIgniter', 'MySQL'],
       },
     ],
   },

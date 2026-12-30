@@ -1,7 +1,10 @@
+import { qitaImages, qlolaImages, setokoImages, type Picture } from './images'
+
 export interface WorkGroup {
   /** Optional heading, useful when one job covers several products. */
   title?: string
   items: string[]
+  images?: Picture[]
 }
 
 export interface Job {
@@ -25,6 +28,7 @@ export const experience: Job[] = [
     work: [
       {
         title: 'Qlola Cash Management',
+        images: qlolaImages,
         items: [
           'Lead backend development, focusing on the Mass Transfer module for RTGS, Clearing (Kliring), BI-FAST and SWIFT transactions, in Go and .NET.',
           'Built batch creation of roles and users from TXT and XLSX uploads, which automates admin work and speeds up onboarding.',
@@ -40,7 +44,8 @@ export const experience: Job[] = [
         ],
       },
       {
-        title: 'BRImo mobile banking',
+        title: 'Qita by BRI mobile banking',
+        images: qitaImages,
         items: [
           'Optimized and refactored bill payment and purchase features in Go for a large, high-volume user base.',
           'Improved inquiry, validation and payment confirmation with third-party billers for PDAM (water), PLN (electricity), BPJS (social insurance) and e-Samsat (vehicle tax).',
@@ -65,6 +70,7 @@ export const experience: Job[] = [
     end: 'July 2025',
     work: [
       {
+        images: setokoImages,
         items: [
           'Built the company website, the server and the backend for the mobile app.',
           'Developed an automated notification system for scheduling and managing messages across business events.',

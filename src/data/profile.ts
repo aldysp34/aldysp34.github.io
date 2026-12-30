@@ -16,14 +16,14 @@ export const profile = {
 
   headline: 'Building Reliable Backend Systems at Scale.',
   intro:
-    'I’m a backend engineer who works mainly in Go. I build and maintain the services and REST APIs behind enterprise digital banking.',
+    'I’m Muhammad Aldi Surya Putra, a backend engineer who works mainly in Go. I build and maintain the services and REST APIs behind enterprise digital banking.',
 
   /** Shown by search engines and link previews. Aim for under 160 characters. */
   description:
     'Backend software engineer in Jakarta, Indonesia, specializing in Go, REST APIs and digital banking systems. Open to international remote roles.',
 
   about: [
-    'I have more than three years of backend development experience, and Go is the language I specialize in. I currently work on digital banking at BRI: the Qlola Cash Management platform for businesses and the BRImo mobile banking app.',
+    'I have more than three years of backend development experience, and Go is the language I specialize in. I currently work on digital banking at BRI: the Qlola Cash Management platform for businesses and the Qita by BRI mobile banking app.',
     'I’ve worked with payment and transaction systems across RTGS, Clearing, BI-FAST and SWIFT, building and maintaining the backend services and REST APIs around them.',
     'I’m most interested in distributed systems, scalable architecture and backend performance.',
   ],

@@ -1,13 +1,4 @@
-import brimoApp from '../assets/brimo-app.webp'
-import qlolaDevices from '../assets/qlola-devices.webp'
-import setokoMerchant from '../assets/setoko-merchant.webp'
-
-interface ProductImage {
-  src: string
-  width: number
-  height: number
-  alt: string
-}
+import { qitaImages, qlolaImages, setokoImages, type Picture } from './images'
 
 export interface Product {
   name: string
@@ -16,7 +7,7 @@ export interface Product {
   contribution: string
   technologies: string[]
   url: string
-  image: ProductImage
+  images: Picture[]
 }
 
 /**
@@ -33,27 +24,17 @@ export const products: Product[] = [
       'I lead backend development on the Mass Transfer module, which handles RTGS, Clearing, BI-FAST and SWIFT transactions.',
     technologies: ['Go', '.NET', 'PostgreSQL', 'gRPC', 'Redis', 'RabbitMQ'],
     url: 'https://bri.co.id/qlola',
-    image: {
-      src: qlolaDevices,
-      width: 750,
-      height: 460,
-      alt: 'Qlola on a phone, showing recent transactions, next to its login page on a tablet',
-    },
+    images: qlolaImages,
   },
   {
-    name: 'BRImo',
+    name: 'Qita by BRI',
     owner: 'BRI',
-    description: 'BRI’s mobile banking app for transfers, bill payments and purchases.',
+    description: 'BRI’s mobile banking app for transfers, bill payments and top-ups.',
     contribution:
       'I optimized and refactored bill payment and purchase features, including electricity, water, BPJS and e-Samsat payments.',
     technologies: ['Go'],
-    url: 'https://bri.co.id/brimo',
-    image: {
-      src: brimoApp,
-      width: 396,
-      height: 550,
-      alt: 'Hand holding a phone that shows the BRImo home screen',
-    },
+    url: 'https://apps.apple.com/id/app/qita-by-bri/id6747552980',
+    images: qitaImages,
   },
   {
     name: 'Setoko',
@@ -64,11 +45,6 @@ export const products: Product[] = [
       'As a freelance developer, I built the company website, the server and the mobile app’s backend, including notifications, custom domains, coupons and payments.',
     technologies: ['Go', 'Nginx', 'DigitalOcean', 'Google Cloud', 'WordPress'],
     url: 'https://web.setoko.co',
-    image: {
-      src: setokoMerchant,
-      width: 692,
-      height: 510,
-      alt: 'Setoko logo and the heading “Kelola Toko dengan Mudah” (manage your store with ease), from the merchant login page',
-    },
+    images: setokoImages,
   },
 ]

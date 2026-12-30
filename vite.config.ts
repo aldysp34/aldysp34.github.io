@@ -14,5 +14,7 @@ const basePath = (process.env.BASE_PATH ?? '').replace(/^\/|\/$/g, '')
 
 export default defineConfig({
   base: basePath ? `/${basePath}/` : '/',
+  // Fixed at build time, so the prerendered page and the browser always agree.
+  define: { __BUILD_YEAR__: new Date().getFullYear() },
   plugins: [react(), tailwindcss(), siteMetadata(process.env.SITE_URL)],
 })

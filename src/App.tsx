@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { About } from './components/About'
 import { Certifications } from './components/Certifications'
 import { Contact } from './components/Contact'
@@ -10,6 +11,9 @@ import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
 
 export function App() {
+  // Shared, so picking a skill also filters the projects.
+  const [technology, setTechnology] = useState<string | null>(null)
+
   return (
     <>
       <a
@@ -22,9 +26,9 @@ export function App() {
       <main id="main">
         <Hero />
         <About />
-        <Skills />
+        <Skills selected={technology} onSelect={setTechnology} />
         <Experience />
-        <Projects />
+        <Projects selected={technology} onSelect={setTechnology} />
         <Education />
         <Certifications />
         <Contact />

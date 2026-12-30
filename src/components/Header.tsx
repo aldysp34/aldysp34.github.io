@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { profile } from '../data/profile'
+import { useActiveSection } from '../useActiveSection'
 
 const links = [
   { href: '#about', label: 'About' },
@@ -10,8 +11,11 @@ const links = [
   { href: '#contact', label: 'Contact' },
 ]
 
+const sectionIds = links.map(({ href }) => href.slice(1))
+
 export function Header() {
   const [open, setOpen] = useState(false)
+  const active = useActiveSection(sectionIds)
 
   return (
     <header
@@ -29,7 +33,7 @@ export function Header() {
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => setOpen(!open)}
-          className="min-h-11 rounded-lg border border-line px-4 text-sm font-medium md:hidden"
+          className="js-only min-h-11 rounded-lg border border-line px-4 text-sm font-medium md:hidden"
         >
           {open ? 'Close' : 'Menu'}
         </button>
@@ -45,7 +49,8 @@ export function Header() {
                 <a
                   href={href}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center text-muted transition-colors hover:text-ink md:text-sm"
+                  aria-current={href === `#${active}` ? 'true' : undefined}
+                  className="flex min-h-11 items-center text-muted transition-colors hover:text-ink aria-[current]:text-accent md:text-sm"
                 >
                   {label}
                 </a>
@@ -54,6 +59,7 @@ export function Header() {
           </ul>
         </nav>
       </div>
+      <div aria-hidden="true" className="scroll-progress" />
     </header>
   )
 }

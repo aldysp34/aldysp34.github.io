@@ -1,5 +1,7 @@
 import type { HtmlTagDescriptor, Plugin } from 'vite'
+import { education } from './src/data/education.ts'
 import { missingDetails, profile } from './src/data/profile.ts'
+import { skillGroups } from './src/data/skills.ts'
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -27,6 +29,21 @@ export function siteMetadata(siteUrl = ''): Plugin {
       else this.warn(message)
     },
 
+    /** robots.txt and sitemap.xml need the public address, so only deploys get them. */
+    generateBundle() {
+      if (!url || this.environment.name !== 'client') return
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: `User-agent: *\nAllow: /\n\nSitemap: ${url}sitemap.xml\n`,
+      })
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${url}</loc></url>\n</urlset>\n`,
+      })
+    },
+
     transformIndexHtml() {
       const person = {
         '@context': 'https://schema.org',
@@ -35,6 +52,8 @@ export function siteMetadata(siteUrl = ''): Plugin {
         jobTitle: profile.role,
         address: { '@type': 'PostalAddress', addressCountry: profile.country },
         ...(url && { url }),
+        knowsAbout: skillGroups.flatMap(({ skills }) => skills),
+        alumniOf: { '@type': 'CollegeOrUniversity', name: education.institution },
         sameAs: [profile.github, profile.linkedin].filter(Boolean),
       }
 
