@@ -14,7 +14,7 @@ export const profile = {
   github: 'https://github.com/aldysp34',
   linkedin: 'https://www.linkedin.com/in/aldysp34/',
 
-  headline: 'I build backend services that stay fast and reliable.',
+  headline: 'Engineering scalable backend systems built for performance and reliability.',
   intro:
     'I’m Muhammad Aldi Surya Putra, a backend engineer who works mainly in Go. I build APIs, microservices and integrations for all kinds of products, from the database to deployment.',
 
