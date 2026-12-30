@@ -24,7 +24,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Works out the address of the site, including the /<repository>/ prefix.
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm run build
