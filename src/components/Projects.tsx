@@ -1,4 +1,4 @@
-iimport { projectCounts, totalProjects } from '../data/portfolio'
+import { projectCounts, totalProjects } from '../data/portfolio'
 import { products } from '../data/products'
 import { projectGroups } from '../data/projects'
 import { FeaturedProduct } from './FeaturedProduct'
