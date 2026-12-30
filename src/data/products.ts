@@ -1,5 +1,4 @@
 import brimoApp from '../assets/brimo-app.webp'
-import qlolaDashboard from '../assets/qlola-dashboard.webp'
 import qlolaDevices from '../assets/qlola-devices.webp'
 import setokoMerchant from '../assets/setoko-merchant.webp'
 
@@ -20,13 +19,6 @@ export interface Product {
   image: ProductImage
 }
 
-export const heroImage: ProductImage = {
-  src: qlolaDashboard,
-  width: 1240,
-  height: 698,
-  alt: 'Qlola dashboard on a laptop, showing total balance, money in and out, and shortcuts for transfers, payroll and tax',
-}
-
 /**
  * Commercial products you worked on for an employer or client.
  * Only use public information and images you're allowed to publish.
@@ -39,7 +31,7 @@ export const products: Product[] = [
       'BRI’s platform for businesses to see their balances and manage transfers, payroll and other payments in one place.',
     contribution:
       'I lead backend development on the Mass Transfer module, which handles RTGS, Clearing, BI-FAST and SWIFT transactions.',
-    technologies: ['Go', 'PostgreSQL', 'gRPC', 'Redis', 'RabbitMQ'],
+    technologies: ['Go', '.NET', 'PostgreSQL', 'gRPC', 'Redis', 'RabbitMQ'],
     url: 'https://bri.co.id/qlola',
     image: {
       src: qlolaDevices,
@@ -70,7 +62,7 @@ export const products: Product[] = [
       'A platform for merchants to run an online store, manage products and follow orders in one place.',
     contribution:
       'As a freelance developer, I built the company website, the server and the mobile app’s backend, including notifications, custom domains, coupons and payments.',
-    technologies: ['Go', 'DigitalOcean', 'Google Cloud'],
+    technologies: ['Go', 'Nginx', 'DigitalOcean', 'Google Cloud', 'WordPress'],
     url: 'https://web.setoko.co',
     image: {
       src: setokoMerchant,

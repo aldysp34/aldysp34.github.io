@@ -2,7 +2,7 @@ import { education } from '../data/education'
 import { Section } from './Section'
 
 export function Education() {
-  const { degree, institution, years, gpa } = education
+  const { degree, institution, years, gpa, thesis, activities } = education
 
   return (
     <Section id="education" title="Education">
@@ -10,7 +10,11 @@ export function Education() {
       <p>
         {institution}, {years}
       </p>
-      <p className="mt-1 text-muted">GPA: {gpa}</p>
+      <ul className="mt-3 max-w-[65ch] space-y-1.5 text-muted">
+        <li>GPA: {gpa}</li>
+        <li>Thesis: {thesis}</li>
+        <li>{activities}</li>
+      </ul>
     </Section>
   )
 }

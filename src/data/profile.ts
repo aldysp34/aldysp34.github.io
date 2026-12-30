@@ -32,6 +32,7 @@ export const profile = {
     { label: 'Based in', value: 'Jakarta, Indonesia' },
     { label: 'Experience', value: '3+ years in backend development' },
     { label: 'Focus', value: 'Backend engineering, API development, digital banking' },
+    { label: 'Languages', value: 'Indonesian (native), English (limited working proficiency)' },
     { label: 'Availability', value: 'Open to international remote opportunities' },
   ],
 }

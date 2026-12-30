@@ -24,7 +24,7 @@ All content lives in `src/data/`. You don't need to touch the components.
 
 1. **`profile.ts`**: name, contact links, introduction and About text. Use full URLs, starting with `https://`. If a contact field is empty, the site shows "not added yet" in its place and the build prints a warning listing what is missing.
 2. **`experience.ts`**: jobs, newest first.
-3. **`education.ts`** and **`skills.ts`**: education and technology tags.
+3. **`education.ts`**, **`certifications.ts`** and **`skills.ts`**: education, certificates and technology tags.
 4. **`products.ts`**: commercial products, with their images.
 5. **`projects.ts`**: all other projects, in titled groups.
 
