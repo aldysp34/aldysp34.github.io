@@ -20,7 +20,7 @@ export const profile = {
 
   /** Shown by search engines and link previews. Aim for under 160 characters. */
   description:
-    'Backend software engineer in Jakarta, Indonesia. I build APIs, microservices and integrations, mainly in Go. Open to international remote roles.',
+    'Backend software engineer in Jakarta, Indonesia. I build APIs, microservices and integrations, mainly in Go.',
 
   about: [
     'I have more than three years of backend development experience, and Go is the language I specialize in. I’ve built backend services for banking, e-commerce, ordering and education products.',
@@ -33,7 +33,6 @@ export const profile = {
     { label: 'Experience', value: '3+ years in backend development' },
     { label: 'Focus', value: 'Backend services, APIs, integrations and performance' },
     { label: 'Languages', value: 'Indonesian (native), English (limited working proficiency)' },
-    { label: 'Availability', value: 'Open to international remote opportunities' },
   ],
 }
 
