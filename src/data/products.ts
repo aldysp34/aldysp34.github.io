@@ -21,7 +21,7 @@ export const products: Product[] = [
     description:
       'BRI’s platform for businesses to see their balances and manage transfers, payroll and other payments in one place.',
     contribution:
-      'I lead backend development on the Mass Transfer module, which handles RTGS, Clearing, BI-FAST and SWIFT transactions.',
+      'I contribute to backend development on the Mass Transfer module, which handles RTGS, Clearing, BI-FAST and SWIFT transactions.',
     technologies: ['Go', '.NET', 'PostgreSQL', 'gRPC', 'Redis', 'RabbitMQ'],
     url: 'https://bri.co.id/qlola',
     images: qlolaImages,

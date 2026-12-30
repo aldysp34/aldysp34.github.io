@@ -30,7 +30,7 @@ export const experience: Job[] = [
         title: 'Qlola Cash Management',
         images: qlolaImages,
         items: [
-          'Lead backend development, focusing on the Mass Transfer module for RTGS, Clearing (Kliring), BI-FAST and SWIFT transactions, in Go and .NET.',
+          'Contribute to backend development, focusing on the Mass Transfer module for RTGS, Clearing (Kliring), BI-FAST and SWIFT transactions, in Go and .NET.',
           'Built batch creation of roles and users from TXT and XLSX uploads, which automates admin work and speeds up onboarding.',
           'Implemented validation for transaction uploads to meet regulatory requirements and catch data anomalies in high-volume processing.',
         ],
@@ -38,7 +38,7 @@ export const experience: Job[] = [
       {
         title: 'Cash management for international branches (UKLN)',
         items: [
-          'Led backend development of the platform used by BRI’s overseas branches.',
+          'Contributed to backend development of the platform used by BRI’s overseas branches.',
           'Built Account Statement as a gRPC service, with real-time balance inquiries, transaction history and PDF statements.',
           'Built the Mass Transfer and RTIMOR modules in Go.',
         ],

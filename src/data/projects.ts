@@ -24,13 +24,6 @@ export const projectGroups: ProjectGroup[] = [
     title: 'More client work',
     projects: [
       {
-        name: 'Cash Management for International Branches',
-        context: 'BRI',
-        description:
-          'A cash management platform for BRI’s branches outside Indonesia. I led backend development, including Mass Transfer and a gRPC account statement service with PDF export.',
-        technologies: ['Go', '.NET', 'gRPC', 'PostgreSQL'],
-      },
-      {
         name: 'MoPesanApp',
         context: 'Chrombit Digital Lab, 2024',
         status: 'Completed',
