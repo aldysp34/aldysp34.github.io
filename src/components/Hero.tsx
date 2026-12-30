@@ -1,4 +1,4 @@
-import photo from '../assets/aldi.JPG'
+import photo from '../assets/aldi.jpg'
 import { profile } from '../data/profile'
 import { ButtonLink } from './ButtonLink'
 import { ProfileLink } from './ProfileLink'
